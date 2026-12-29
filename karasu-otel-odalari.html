@@ -509,7 +509,7 @@ function updateSlider(slidesId, dotsId) {
 }
 let girisPicker, cikisPicker;
 girisPicker = flatpickr("#giris", {
-  locale:"tr", dateFormat:"Y-m-d", minDate:"today", disableMobile:true,
+  locale:"tr", dateFormat:"Y-m-d", altInput:true, altFormat:"d.m.Y", altInputClass:"flatpickr-input", minDate:"today", disableMobile:true,
   onChange: function(sel) {
     if (!sel.length) return;
     const next = new Date(sel[0]); next.setDate(next.getDate()+1);
@@ -517,7 +517,7 @@ girisPicker = flatpickr("#giris", {
     if (!cikisPicker.selectedDates[0] || cikisPicker.selectedDates[0] <= sel[0]) cikisPicker.setDate(next, true);
   }
 });
-cikisPicker = flatpickr("#cikis", { locale:"tr", dateFormat:"Y-m-d", minDate: new Date().fp_incr(1), disableMobile:true });
+cikisPicker = flatpickr("#cikis", { locale:"tr", dateFormat:"Y-m-d", altInput:true, altFormat:"d.m.Y", altInputClass:"flatpickr-input", minDate: new Date().fp_incr(1), disableMobile:true });
 function formatTR(d) {
   if (!d) return '';
   if (d instanceof Date) {

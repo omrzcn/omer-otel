@@ -1082,6 +1082,9 @@ let cikisPicker;
 girisPicker = flatpickr("#giris", {
   locale: "tr",
   dateFormat: "Y-m-d",
+  altInput: true,
+  altFormat: "d.m.Y",
+  altInputClass: "flatpickr-input",
   minDate: "today",
   disableMobile: true,
 
@@ -1103,6 +1106,9 @@ girisPicker = flatpickr("#giris", {
 cikisPicker = flatpickr("#cikis", {
   locale: "tr",
   dateFormat: "Y-m-d",
+  altInput: true,
+  altFormat: "d.m.Y",
+  altInputClass: "flatpickr-input",
   minDate: new Date().fp_incr(1),
   disableMobile: true
 });
@@ -1110,6 +1116,9 @@ cikisPicker = flatpickr("#cikis", {
 fgirisPicker = flatpickr("#fgiris", {
   locale: "tr",
   dateFormat: "Y-m-d",
+  altInput: true,
+  altFormat: "d.m.Y",
+  altInputClass: "flatpickr-input",
   minDate: "today",
   disableMobile: true,
   onChange: function(selectedDates) {
@@ -1125,6 +1134,9 @@ fgirisPicker = flatpickr("#fgiris", {
 fcikisPicker = flatpickr("#fcikis", {
   locale: "tr",
   dateFormat: "Y-m-d",
+  altInput: true,
+  altFormat: "d.m.Y",
+  altInputClass: "flatpickr-input",
   minDate: new Date().fp_incr(1),
   disableMobile: true
 });
