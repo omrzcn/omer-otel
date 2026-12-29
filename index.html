@@ -1009,6 +1009,15 @@ document.getElementById('cocukModal').addEventListener('click', function(e) {
   if (e.target === this) cocukModalKapat();
 });
 
+function formatTR(d) {
+  if (!d) return '';
+  if (d instanceof Date) {
+    return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
+  }
+  const p = d.split('-'); // flatpickr değeri Y-m-d
+  return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d;
+}
+
 function whatsappRez() {
   if (!validateDates(true)) return;
 
@@ -1018,8 +1027,8 @@ function whatsappRez() {
   const cs = parseInt(document.getElementById('cocukSayisi').value);
 
   let msg = 'Merhaba, bilgi almak istiyorum.';
-  if (g) msg += '\nGiriş: ' + g;
-  if (c) msg += '\nÇıkış: ' + c;
+  if (g) msg += '\nGiriş: ' + formatTR(g);
+  if (c) msg += '\nÇıkış: ' + formatTR(c);
   msg += '\nYetişkin: ' + k;
   if (cs > 0) {
     msg += '\nÇocuk: ' + cs;
@@ -1042,8 +1051,8 @@ function formWA() {
   let msg = 'Merhaba, Özcan Otel hakkında bilgi almak istiyorum.';
   if (ad) msg += '\nAd: ' + ad;
   if (tel) msg += '\nTelefon: ' + tel;
-  if (g) msg += '\nGiriş: ' + g;
-  if (c) msg += '\nÇıkış: ' + c;
+  if (g) msg += '\nGiriş: ' + formatTR(g);
+  if (c) msg += '\nÇıkış: ' + formatTR(c);
   if (m) msg += '\nNot: ' + m;
 
   window.open('https://wa.me/905553331454?text=' + encodeURIComponent(msg), '_blank');
